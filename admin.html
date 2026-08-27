@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayGuard | Admin</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="admin" data-auth-required="true">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">PG</div>
+            <div>
+                <strong>PayGuard</strong>
+                <span>Banking Console</span>
+            </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Primary">
+            <a class="nav-item" href="/">Home</a>
+            <a class="nav-item" href="/dashboard.html">Dashboard</a>
+            <a class="nav-item" href="/accounts.html">Accounts</a>
+            <a class="nav-item" href="/transactions.html">Transactions</a>
+            <a class="nav-item active" href="/admin.html">Admin</a>
+        </nav>
+
+        <div class="session-box">
+            <span id="sessionEmail">Not signed in</span>
+            <button id="logoutBtn" class="ghost-button" type="button" disabled>Logout</button>
+        </div>
+    </aside>
+
+    <main class="app">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Admin</p>
+                <h1>Freeze and audit tools</h1>
+            </div>
+            <div class="status-pill" id="authStatus">Signed out</div>
+        </header>
+
+        <section class="content-grid">
+            <section class="panel">
+                <div class="panel-head">
+                    <h2>Account Controls</h2>
+                    <span>Requires ADMIN role</span>
+                </div>
+                <form id="freezeForm" class="inline-form">
+                    <input id="freezeAccountNumber" type="text" placeholder="Account number" required>
+                    <button class="danger-button" data-action="freeze" type="submit">Freeze</button>
+                    <button class="secondary-button" data-action="unfreeze" type="submit">Unfreeze</button>
+                </form>
+                <div class="admin-actions">
+                    <button class="ghost-button" id="loadUsersBtn" type="button">Load Users</button>
+                    <button class="ghost-button" id="loadTransactionsBtn" type="button">Load Transactions</button>
+                    <button class="ghost-button" id="loadAdminAccountsBtn" type="button">Load Accounts</button>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-head">
+                    <h2>Admin Response</h2>
+                    <span>Raw backend output</span>
+                </div>
+                <pre id="adminOutput">Admin responses appear here.</pre>
+            </section>
+        </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/js/script.js"></script>
+</body>
+</html>

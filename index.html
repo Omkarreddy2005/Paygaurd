@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayGuard | Welcome</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="home">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">PG</div>
+            <div>
+                <strong>PayGuard</strong>
+                <span>Banking Console</span>
+            </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Primary">
+            <a class="nav-item active" href="/">Home</a>
+            <!-- Admin link is dynamically shown/hidden by script.js -->
+            <a class="nav-item" href="/admin.html">Admin</a>
+        </nav>
+
+        <div class="session-box">
+            <span id="sessionEmail">Not signed in</span>
+            <button id="logoutBtn" class="ghost-button" type="button" disabled>Logout</button>
+        </div>
+    </aside>
+
+    <main class="app">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">PayGuard</p>
+                <h1>Backend testing workspace</h1>
+            </div>
+            <div class="status-pill" id="authStatus">Signed out</div>
+        </header>
+
+        <!-- Unauthenticated View -->
+        <section id="unauthenticatedView" class="auth-grid">
+            <form class="panel" id="loginForm">
+                <div class="panel-head">
+                    <h2>Login</h2>
+                    <span>JWT session</span>
+                </div>
+                <label>
+                    Email
+                    <input id="loginEmail" type="email" autocomplete="email" required>
+                </label>
+                <label>
+                    Password
+                    <input id="loginPassword" type="password" autocomplete="current-password" required>
+                </label>
+                <button class="primary-button" type="submit">Login</button>
+            </form>
+
+            <form class="panel" id="registerForm">
+                <div class="panel-head">
+                    <h2>Register</h2>
+                    <span>Customer role</span>
+                </div>
+                <label>
+                    Username
+                    <input id="registerUsername" type="text" autocomplete="name" required>
+                </label>
+                <label>
+                    Email
+                    <input id="registerEmail" type="email" autocomplete="email" required>
+                </label>
+                <label>
+                    Password
+                    <input id="registerPassword" type="password" autocomplete="new-password" required>
+                </label>
+                <button class="secondary-button" type="submit">Create User</button>
+            </form>
+        </section>
+
+        <!-- Authenticated View -->
+        <section id="authenticatedView" class="dashboard" style="display: none;">
+            <div class="metrics">
+                <article class="metric">
+                    <span>Total Balance</span>
+                    <strong id="totalBalance">0.00</strong>
+                </article>
+                <article class="metric">
+                    <span>Active Accounts</span>
+                    <strong id="activeAccounts">0</strong>
+                </article>
+                <article class="metric">
+                    <span>Frozen Accounts</span>
+                    <strong id="frozenAccounts">0</strong>
+                </article>
+                <article class="metric">
+                    <span>Last Action</span>
+                    <strong id="lastAction">Ready</strong>
+                </article>
+            </div>
+
+            <div class="content-grid">
+                <form class="panel" id="transactionForm">
+                    <div class="panel-head">
+                        <h2>New Transaction</h2>
+                    </div>
+                    <label>
+                        Type
+                        <select id="transactionType">
+                            <option value="DEPOSIT">Deposit</option>
+                            <option value="WITHDRAWAL">Withdrawal</option>
+                            <option value="TRANSFER">Transfer</option>
+                        </select>
+                    </label>
+                    <label>
+                        Source Account
+                        <input id="sourceAccountId" type="text" placeholder="ACC1001" required>
+                    </label>
+                    <label id="targetAccountLabel" class="hidden">
+                        Target Account
+                        <input id="targetAccountId" type="text" placeholder="ACC1002">
+                    </label>
+                    <label>
+                        Amount
+                        <input id="transactionAmount" type="number" min="1" step="0.01" required>
+                    </label>
+                    <button class="primary-button" type="submit">Submit Transaction</button>
+                </form>
+
+                <section class="panel">
+                    <div class="panel-head">
+                        <h2>Account Snapshot</h2>
+                        <button id="refreshAccountsBtn" class="icon-button" type="button">Refresh</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Account</th>
+                                    <th>Holder</th>
+                                    <th>Balance</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="accountsTable">
+                                <tr>
+                                    <td colspan="4">Login to see accounts.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/js/script.js"></script>
+</body>
+</html>

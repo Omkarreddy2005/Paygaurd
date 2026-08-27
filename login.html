@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayGuard | Login</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="login">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">PG</div>
+            <div>
+                <strong>PayGuard</strong>
+                <span>Banking Console</span>
+            </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Primary">
+            <a class="nav-item" href="/">Home</a>
+            <a class="nav-item active" href="/login.html">Login</a>
+            <a class="nav-item" href="/dashboard.html">Dashboard</a>
+            <a class="nav-item" href="/accounts.html">Accounts</a>
+            <a class="nav-item" href="/transactions.html">Transactions</a>
+            <a class="nav-item" href="/admin.html">Admin</a>
+        </nav>
+
+        <div class="session-box">
+            <span id="sessionEmail">Not signed in</span>
+            <button id="logoutBtn" class="ghost-button" type="button" disabled>Logout</button>
+        </div>
+    </aside>
+
+    <main class="app">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Authentication</p>
+                <h1>Login and registration</h1>
+            </div>
+            <div class="status-pill" id="authStatus">Signed out</div>
+        </header>
+
+        <section class="auth-grid">
+            <form class="panel" id="loginForm">
+                <div class="panel-head">
+                    <h2>Login</h2>
+                    <span>JWT session</span>
+                </div>
+                <label>
+                    Email
+                    <input id="loginEmail" type="email" autocomplete="email" required>
+                </label>
+                <label>
+                    Password
+                    <input id="loginPassword" type="password" autocomplete="current-password" required>
+                </label>
+                <button class="primary-button" type="submit">Login</button>
+            </form>
+
+            <form class="panel" id="registerForm">
+                <div class="panel-head">
+                    <h2>Register</h2>
+                    <span>Customer role</span>
+                </div>
+                <label>
+                    Username
+                    <input id="registerUsername" type="text" autocomplete="name" required>
+                </label>
+                <label>
+                    Email
+                    <input id="registerEmail" type="email" autocomplete="email" required>
+                </label>
+                <label>
+                    Password
+                    <input id="registerPassword" type="password" autocomplete="new-password" required>
+                </label>
+                <button class="secondary-button" type="submit">Create User</button>
+            </form>
+        </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/js/script.js"></script>
+</body>
+</html>
