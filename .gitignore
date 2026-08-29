@@ -1,0 +1,12 @@
+target/
+.env
+.env.*
+!.env.example
+*.log
+*.p12
+*.jks
+.vscode/
+.settings/
+.classpath
+.project
+

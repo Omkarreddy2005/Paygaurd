@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayGuard | Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="dashboard" data-auth-required="true">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">PG</div>
+            <div>
+                <strong>PayGuard</strong>
+                <span>Banking</span>
+            </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Primary">
+            <a class="nav-item active" href="/dashboard">Dashboard</a>
+            <a class="nav-item" href="/accounts.html">Accounts</a>
+            <a class="nav-item" href="/transactions.html">Transactions</a>
+            <a class="nav-item" href="/profile.html">Profile</a>
+            <a class="nav-item" href="/login">Login</a>
+        </nav>
+
+        <div class="session-box">
+            <span id="sessionEmail">Not signed in</span>
+            <button id="logoutBtn" class="ghost-button" type="button" disabled>Logout</button>
+        </div>
+    </aside>
+
+    <main class="app">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Overview</p>
+                <h1 id="welcomeMessage">Welcome back</h1>
+            </div>
+            <div class="status-pill" id="authStatus">Signed out</div>
+        </header>
+
+        <section class="dashboard">
+            <div class="metrics">
+                <article class="metric">
+                    <span>Current Balance</span>
+                    <strong id="totalBalance">₹0.00</strong>
+                </article>
+                <article class="metric">
+                    <span>Account Number</span>
+                    <strong id="maskedAccountNumber">—</strong>
+                </article>
+                <article class="metric">
+                    <span>Account Status</span>
+                    <strong id="accountStatus">—</strong>
+                </article>
+                <article class="metric">
+                    <span>Last Activity</span>
+                    <strong id="lastAction">Ready</strong>
+                </article>
+            </div>
+
+            <section class="panel">
+                <div class="panel-head">
+                    <h2>Quick actions</h2>
+                </div>
+                <div class="journey-grid">
+                    <button class="journey-card" type="button" data-link="/transactions.html">
+                        <span>Transfer Money</span>
+                        <strong>Send funds securely</strong>
+                    </button>
+                    <button class="journey-card" type="button" data-link="/transactions.html">
+                        <span>Deposit</span>
+                        <strong>Add money to your account</strong>
+                    </button>
+                    <button class="journey-card" type="button" data-link="/transactions.html">
+                        <span>Withdraw</span>
+                        <strong>Cash out safely</strong>
+                    </button>
+                    <button class="journey-card" type="button" data-link="/transactions.html">
+                        <span>Transaction History</span>
+                        <strong>Review recent activity</strong>
+                    </button>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-head">
+                    <h2>Recent transactions</h2>
+                    <button id="refreshAccountsBtn" class="icon-button" type="button">Refresh</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Account</th>
+                                <th>Holder</th>
+                                <th>Balance</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="accountsTable">
+                            <tr>
+                                <td colspan="4">Loading account details...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/script.js"></script>
+</body>
+</html>

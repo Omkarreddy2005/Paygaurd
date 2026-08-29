@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>PayGuard | Login</title><link rel="stylesheet" href="/css/style.css"></head>
+<body data-page="login">
+<header class="landing-header"><div class="container nav-bar"><a class="brand-wrap" href="/" aria-label="PayGuard home"><span class="brand-mark">PG</span><span><strong>PayGuard</strong><small>Secure banking</small></span></a><nav class="landing-nav" aria-label="Main navigation"><a href="/">Home</a><a class="active-nav" href="/login">Login</a><a href="/register">Register</a></nav></div></header>
+<main class="auth-layout">
+<section class="auth-hero"><p class="eyebrow accent">Protected access</p><h1>Welcome back.</h1><p>Access balances, transfers, and account activity through your secure PayGuard workspace.</p></section>
+<section class="auth-form-wrap"><form class="panel auth-panel" id="loginForm"><div class="auth-header-row"><div><p class="eyebrow">Account access</p><h2>Sign in</h2></div><span>Secure</span></div><div class="login-tabs" role="tablist" aria-label="Login type"><button class="login-tab active" type="button" data-role="CUSTOMER" aria-selected="true">Customer</button><button class="login-tab" type="button" data-role="ADMIN" aria-selected="false">Administrator</button></div><label><span id="loginIdentityLabel">Customer email</span><input id="loginEmail" type="email" autocomplete="username" placeholder="you@example.com" required></label><label>Password<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required></label><button class="primary-button" type="submit">Sign in</button><p class="auth-switch">New to PayGuard? <a href="/register">Create an account</a></p></form></section>
+</main><div class="toast" id="toast" role="status" aria-live="polite"></div><script src="/script.js"></script></body></html>
